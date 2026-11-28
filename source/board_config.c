@@ -180,10 +180,10 @@ int GetGroupInfo(Group* group, json_value* json)
                 TraceLog(LOG_WARNING, "Color value must more or equal to 0");
                 colorVal = 0;
             }
-            else if(colorVal > 16777214)
+            else if(colorVal > 16777215)
             {
-                TraceLog(LOG_WARNING, "Color value must more or equal to 16777214");
-                colorVal = 16777214;
+                TraceLog(LOG_WARNING, "Color value must more or equal to 16777215");
+                colorVal = 16777215;
             }
             colorVal <<= 16;
             colorVal |= 0xff;

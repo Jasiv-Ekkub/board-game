@@ -53,6 +53,9 @@ int main()
 		UpdateAnimator();
 		Timer_Update(&timer);
 
+        if(IsKeyPressed(KEY_P))
+            SetTimeSpeed(0.1f);
+
 		BeginDrawing();
 			ClearBackground(backgroundColor);
 			if(showOptions) GuiLock();

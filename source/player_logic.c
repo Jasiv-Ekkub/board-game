@@ -124,7 +124,7 @@ bool GetBotPlayerResponse()
 			break;
 	}
 
-	if(likelihood >= GetRandomFloat(0, 1)) board.currentPlayerResponse = POSITIVE;
+	if(likelihood > GetRandomFloat(0, 1)) board.currentPlayerResponse = POSITIVE;
 	else board.currentPlayerResponse = NEGATIVE;
 
 	return true;
