@@ -237,6 +237,8 @@ void UpdateBoardLogic()
 			break;
 		case CHECK_WIN:
 			HandleCheckWin(board);
+            if(board.phase == SHOW_WINNER)
+                Timer_Set(&board.delayTimer, 1);
 			break;
 		case END_ROUND:
 			board.currentPlayer++;
@@ -477,7 +479,11 @@ void HandleBuyField()
 			PlaySound(sounds[KA_CHING_SOUND]);
 			board.phase = CHECK_FIELD;
 		}
-		else board.phase = CHECK_DEBT;
+		else
+        {
+            board.phase = CHECK_WIN;
+            Timer_Set(&board.delayTimer, 1);
+        }
 	}
 }
 
@@ -502,7 +508,8 @@ void HandleUpgradeBuilding()
 		}
 		else
 		{
-			board.phase = CHECK_DEBT;
+			board.phase = CHECK_WIN;
+            Timer_Set(&board.delayTimer, 1);
 		}
 	}
 }

@@ -117,7 +117,7 @@ bool GetBotPlayerResponse()
 		case UPGRADE_BUILDING:
 			costRatio = (float)(player->money)/GetUpgradeValue(field);
 			likelihood = Sigmoid(player->upgradeFieldRisk * (costRatio - player->upgradeFieldRatio));
-			likelihood += 0.5 - (float)(field.buildingLevel)/6;
+			likelihood += 0.5 - (float)(field.buildingLevel)/4;
 			break;
 
 		default:
