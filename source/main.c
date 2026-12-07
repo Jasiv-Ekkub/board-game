@@ -48,7 +48,11 @@ int main()
 	textColorFocused = GetColor(GuiGetStyle(DEFAULT, TEXT_COLOR_FOCUSED));
 	while(!shouldClose)
 	{
-		shouldClose = WindowShouldClose();
+		if(WindowShouldClose())
+        {
+            PlaySound(sounds[UI_CLICK_SOUND]);
+            phase = EXIT_SCREEN;
+        }
 		UpdateGameContext();
 		UpdateAnimator();
 		Timer_Update(&timer);

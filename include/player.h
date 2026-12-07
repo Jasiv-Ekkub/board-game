@@ -26,7 +26,6 @@ typedef struct Player
 	PlayerType type;
 	int money;
 	int turnSkips;
-	bool isBankrupt;
 
 	int position;
 	Color color;
