@@ -48,7 +48,7 @@ int main()
 	textColorFocused = GetColor(GuiGetStyle(DEFAULT, TEXT_COLOR_FOCUSED));
 	while(!shouldClose)
 	{
-		if(WindowShouldClose())
+		if(phase != EXIT_SCREEN && WindowShouldClose())
         {
             PlaySound(sounds[UI_CLICK_SOUND]);
             phase = EXIT_SCREEN;
